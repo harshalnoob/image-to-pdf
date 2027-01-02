@@ -1,40 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimplePrint PDF — Exact-Height A4 Image-to-PDF Printer</title>
+  <title>Made for Samiksha 💕 — Cute A4 Image-to-PDF Printer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/quicksand@5.0.16/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/quicksand@5.0.16/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/quicksand@5.0.16/700.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.16/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.16/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.16/700.css" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
+    /* ===================================================================== */
+    /* THEME VARIABLES: PINK EDITION (LIGHT) & ROMANTIC DARK MODE            */
+    /* ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #FFF5F8;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.42) 0%, transparent 40%),
+                     radial-gradient(circle at 88% 15%, rgba(244, 114, 182, 0.14) 0%, transparent 38%),
+                     linear-gradient(180deg, #FFF5F8 0%, #FFEAF2 100%);
+      --bg-header: rgba(255, 255, 255, 0.90);
+      --bg-card: #FFFFFF;
+      --bg-soft: #FFF0F6;
+      --bg-drop: #FFF7FA;
+      --bg-input: #FFFFFF;
+      --bg-badge: #FCE7F3;
+      --border-soft: #FBCFE8;
+      --border-strong: #F9A8D4;
+      --text-main: #4A2638;
+      --text-muted: #83546A;
+      --text-subtle: #A6758B;
+      --primary: #F472B6;
+      --primary-hover: #EC4899;
+      --accent: #EC4899;
+      --secondary: #FBCFE8;
+      --shadow-card: 0 6px 24px rgba(236, 72, 153, 0.08), 0 1px 4px rgba(74, 38, 56, 0.05);
+      --shadow-btn: 0 6px 16px rgba(236, 72, 153, 0.25);
+      --footer-bg: rgba(255, 255, 255, 0.65);
+      --heart-glow: none;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #17131B;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(190, 24, 93, 0.18) 0%, transparent 42%),
+                     radial-gradient(circle at 88% 15%, rgba(244, 114, 182, 0.12) 0%, transparent 38%),
+                     linear-gradient(180deg, #17131B 0%, #1E1724 100%);
+      --bg-header: rgba(37, 30, 41, 0.90);
+      --bg-card: #251E29;
+      --bg-soft: #2F2535;
+      --bg-drop: #2B2231;
+      --bg-input: #1C1621;
+      --bg-badge: #3C2437;
+      --border-soft: #3D2F45;
+      --border-strong: #BE185D;
+      --text-main: #FCE7F3;
+      --text-muted: #D8B4C8;
+      --text-subtle: #A78599;
+      --primary: #F472B6;
+      --primary-hover: #FB7185;
+      --accent: #FB7185;
+      --secondary: #BE185D;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(244, 114, 182, 0.08);
+      --shadow-btn: 0 6px 18px rgba(244, 114, 182, 0.28);
+      --footer-bg: rgba(37, 30, 41, 0.65);
+      --heart-glow: drop-shadow(0 0 6px rgba(244, 114, 182, 0.55));
+    }
+
     * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f3f5f8;
-      color: #0f172a;
+      font-family: 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-page);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
       -webkit-font-smoothing: antialiased;
     }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+    }
+
+    .theme-header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .theme-soft {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .theme-input {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.34);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-soft {
+      background: var(--bg-badge);
+      color: var(--accent);
+      border: 1px solid var(--border-soft);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-soft:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .drop-zone-box {
+      background: var(--bg-drop);
+      border: 2px dashed var(--border-strong);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+    .drop-zone-box:hover,
+    .drop-active {
+      border-color: var(--accent) !important;
+      background: var(--bg-soft) !important;
+      transform: translateY(-1px);
+    }
+
+    /* IMPORTANT: Printable A4 Paper Sheet ALWAYS remains pure white (#FFFFFF) in every theme */
     .a4-sheet {
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 12px 30px rgba(15, 23, 42, 0.10);
+      background: #FFFFFF !important;
+      color: #4A2638 !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12), 0 14px 36px rgba(15, 23, 42, 0.16);
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
     }
-    .drop-active {
-      border-color: #2563eb !important;
-      background-color: #eff6ff !important;
+
+    .heart-glow {
+      filter: var(--heart-glow);
     }
-    /* Crisp subtle scrollbar */
+
+    /* Subtle floating heart ambient decorations (non-intrusive, pointer-events: none) */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.26; }
+      50% { transform: translateY(-12px) rotate(6deg); opacity: 0.45; }
+    }
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    .ambient-float {
+      animation: floatSlow 6.5s ease-in-out infinite;
+    }
+    .ambient-float-delayed {
+      animation: floatSlow 8s ease-in-out 2.2s infinite;
+    }
+    .sparkle-gentle {
+      animation: sparklePulse 3.2s ease-in-out infinite;
+    }
+    .footer-fade {
+      animation: fadeInUp 0.8s ease-out both;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border-soft);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .loading-heart {
+      display: inline-block;
+      animation: heartBeat 0.9s ease-in-out infinite;
+    }
+
+    /* Subtle themed scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Subtle Floating Ambient Hearts & Petals (pointer-events-none, never blocks UI) -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <svg class="ambient-float heart-glow absolute top-24 left-[5%] w-5 h-5 text-pink-400/50" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <svg class="ambient-float-delayed heart-glow absolute top-44 right-[6%] w-4 h-4 text-rose-400/45" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <svg class="ambient-float heart-glow absolute bottom-28 left-[8%] w-4 h-4 text-pink-300/50" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+    </svg>
+    <svg class="ambient-float-delayed heart-glow absolute bottom-40 right-[8%] w-5 h-5 text-pink-400/40" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </div>
 
   <!-- Hidden Multi-File Input -->
   <input
@@ -46,62 +249,95 @@
   />
 
   <!-- ===================================================================== -->
-  <!-- TOP HEADER                                                            -->
+  <!-- TOP NAVIGATION BAR (PERSONALISED BRANDING + THEME TOGGLE + PDF CTA)   -->
   <!-- ===================================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+  <header class="theme-header sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
+      <!-- Personalised Brand Logo -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="8" y1="13" x2="16" y2="13"/>
-            <line x1="8" y1="17" x2="13" y2="17"/>
+        <div
+          class="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 shadow-sm heart-glow"
+          style="background: linear-gradient(135deg, #F472B6 0%, #EC4899 100%); color: #FFFFFF;"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">SimplePrint PDF</h1>
-          <p class="text-[11px] text-slate-500 hidden sm:block">A4 Portrait · 1 mm margins · Exact CM printing</p>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold leading-tight truncate">
+            Made for Samiksha 💕
+          </div>
+          <p class="text-[11px] leading-tight truncate" style="color: var(--text-muted);">
+            A little space made with love, just for you. ♡
+          </p>
         </div>
       </div>
 
-      <button
-        id="headerDownloadBtn"
-        type="button"
-        disabled
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-sm transition min-h-[40px] shrink-0"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span id="headerDownloadLabel">Generate &amp; Download PDF</span>
-      </button>
+      <!-- Right Controls: Theme Toggle + Create My PDF -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Switch colour theme"
+          title="Switch between Pink Edition and Dark Mode"
+          class="btn-soft inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold min-h-[40px] shrink-0"
+        >
+          <span id="themeIconWrap" class="flex items-center justify-center"></span>
+          <span id="themeToggleLabel" class="hidden sm:inline">Dark Mode</span>
+        </button>
+
+        <button
+          id="headerDownloadBtn"
+          type="button"
+          disabled
+          class="btn-primary inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold min-h-[40px] shrink-0"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="headerDownloadLabel">Create My PDF 💕</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
   <!-- MAIN SINGLE-FLOW CONTENT                                              -->
   <!-- ===================================================================== -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 relative z-10">
+
+    <!-- PERSONALISED WELCOME HERO -->
+    <section class="text-center space-y-1.5 pt-1">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide" style="background: var(--bg-badge); color: var(--accent);">
+        <span class="sparkle-gentle">🌸</span>
+        <span>A4 Portrait · 1 mm Margins · Exact CM Printing</span>
+      </div>
+      <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">
+        Hey Samiksha! Ready to make something lovely? 💕
+      </h1>
+    </section>
 
     <!-- STEP 1 & STEP 2: UPLOAD + HEIGHT CONTROL CARD -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+    <section class="theme-card rounded-3xl p-4 sm:p-6 space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
 
         <!-- Step 1: Large Upload Button & Drag-and-Drop Zone -->
         <div class="md:col-span-7 flex flex-col">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Step 1 · Upload Images</span>
-            <span class="text-[11px] text-slate-400">JPG, JPEG, PNG, WEBP</span>
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Step 1 · Add Your Photos</span>
+            <span class="text-[11px]" style="color: var(--text-subtle);">JPG, JPEG, PNG, WEBP</span>
           </div>
           <div
             id="dropZone"
-            class="flex-1 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:border-blue-400 hover:bg-blue-50/40 transition p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 cursor-pointer"
+            class="drop-zone-box flex-1 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3.5 cursor-pointer"
           >
             <div class="flex items-center gap-3 text-center sm:text-left">
-              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+              <div
+                class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 mx-auto sm:mx-0 heart-glow"
+                style="background: var(--bg-badge); color: var(--accent);"
+              >
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="17 8 12 3 7 8"/>
@@ -109,26 +345,32 @@
                 </svg>
               </div>
               <div>
-                <p class="text-sm font-semibold text-slate-800">Drop images here or browse</p>
-                <p class="text-xs text-slate-500 mt-0.5">Select multiple files at once · Add more anytime</p>
+                <p class="font-display text-sm sm:text-base font-bold leading-snug">
+                  Drop your favourite pictures here, pretty girl! 🌷
+                </p>
+                <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                  Pick multiple photos at once · Add more anytime
+                </p>
               </div>
             </div>
             <button
               id="uploadBtn"
               type="button"
-              class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition min-h-[44px] shrink-0"
+              class="btn-primary w-full sm:w-auto px-5 py-2.5 rounded-2xl text-sm font-bold min-h-[44px] shrink-0"
             >
-              Upload Images
+              Choose Your Pictures ♡
             </button>
           </div>
         </div>
 
         <!-- Step 2: Single Image Height (CM) Input + Optional Spacing -->
-        <div class="md:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+        <div class="md:col-span-5 theme-soft rounded-2xl p-4 flex flex-col justify-between space-y-3">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-2">Step 2 · Set Print Size</span>
-            <label for="heightInput" class="block text-sm font-semibold text-slate-800 mb-1">
-              Image Height (CM)
+            <span class="text-xs font-bold uppercase tracking-wider block mb-1.5" style="color: var(--accent);">
+              Step 2 · Image Height (CM)
+            </span>
+            <label for="heightInput" class="font-display block text-sm font-bold mb-1.5">
+              How tall should your pictures be, cutie?
             </label>
             <div class="flex items-center gap-2">
               <input
@@ -138,19 +380,19 @@
                 max="29.5"
                 step="0.1"
                 value="5"
-                class="w-full px-3.5 py-2.5 text-base font-mono font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 min-h-[44px]"
+                class="theme-input w-full px-3.5 py-2.5 text-base font-mono font-bold rounded-xl min-h-[44px]"
               />
-              <span class="text-sm font-semibold text-slate-500 shrink-0">CM</span>
+              <span class="text-sm font-bold shrink-0" style="color: var(--text-muted);">CM</span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">
-              Width is calculated automatically from each image's original aspect ratio. Never stretched.
+            <p class="text-xs mt-1.5 leading-snug" style="color: var(--text-muted);">
+              Don't worry about the width. I'll take care of that for you! 💗
             </p>
           </div>
 
           <!-- Optional Spacing Control (Default 0 mm) -->
-          <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-3">
-            <label for="spacingInput" class="text-xs font-medium text-slate-600">
-              Spacing between images:
+          <div class="pt-2.5 flex items-center justify-between gap-3" style="border-top: 1px solid var(--border-soft);">
+            <label for="spacingInput" class="text-xs font-semibold" style="color: var(--text-muted);">
+              Spacing between pictures:
             </label>
             <div class="flex items-center gap-1.5">
               <input
@@ -160,45 +402,50 @@
                 max="20"
                 step="0.5"
                 value="0"
-                class="w-16 px-2 py-1 text-xs font-mono font-semibold text-center bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="theme-input w-16 px-2 py-1 text-xs font-mono font-bold text-center rounded-lg"
               />
-              <span class="text-xs text-slate-500 font-medium">mm</span>
+              <span class="text-xs font-semibold" style="color: var(--text-muted);">mm</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Quick Sample Helper when empty / Summary Bar when populated -->
-      <div id="emptyHintBar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-        <span>Paper: <strong class="text-slate-700">A4 Portrait (21.0 × 29.7 cm)</strong> · Margins: <strong class="text-blue-700">1 mm on all 4 sides</strong> · 100% browser-only</span>
+      <!-- Subtle Info & Sample Pack Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 text-xs" style="border-top: 1px solid var(--border-soft); color: var(--text-muted);">
+        <span>
+          Paper: <strong style="color: var(--text-main);">A4 Portrait (21.0 × 29.7 cm)</strong> · Margins:
+          <strong style="color: var(--accent);">1 mm on all 4 sides</strong> · Private in your browser
+        </span>
         <button
           id="loadSamplesBtn"
           type="button"
-          class="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1"
+          class="font-bold inline-flex items-center gap-1 hover:underline"
+          style="color: var(--accent);"
         >
-          <span>Try with sample images</span>
+          <span>Try with sample pictures</span>
           <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
 
       <!-- Uploaded Image Thumbnails Strip (hidden when 0 images) -->
-      <div id="uploadedSection" class="hidden pt-4 border-t border-slate-200 space-y-3">
+      <div id="uploadedSection" class="hidden pt-4 space-y-3" style="border-top: 1px solid var(--border-soft);">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs sm:text-sm font-semibold text-slate-800">
-            Uploaded Images (<span id="uploadedCount">0</span>)
+          <div class="font-display text-xs sm:text-sm font-bold">
+            Your Pictures (<span id="uploadedCount">0</span>)
           </div>
           <div class="flex items-center gap-2">
             <button
               id="addMoreBtn"
               type="button"
-              class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition"
+              class="btn-soft px-3 py-1.5 rounded-xl text-xs font-bold"
             >
-              + Add More Images
+              + Add More Pictures
             </button>
             <button
               id="clearAllBtn"
               type="button"
-              class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold transition hover:opacity-85"
+              style="background: rgba(244, 63, 94, 0.12); color: #E11D48;"
             >
               Remove All
             </button>
@@ -214,21 +461,18 @@
 
     <!-- STEP 3: LIVE A4 PAGE PREVIEW -->
     <section class="space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
-          <span class="font-bold text-slate-900">A4 Print Preview</span>
-          <span class="text-slate-300">|</span>
-          <span class="text-slate-600">
-            Total Pages: <strong id="totalPagesStat" class="text-slate-900">1</strong>
-          </span>
-          <span class="text-slate-300">|</span>
-          <span class="text-slate-600">
-            Total Images: <strong id="totalImagesStat" class="text-slate-900">0</strong>
-          </span>
-          <span class="text-slate-300 hidden sm:inline">|</span>
-          <span class="text-slate-500 text-xs hidden sm:inline">
-            Printable area: 20.8 × 29.5 cm (1 mm margins)
-          </span>
+      <div class="theme-card rounded-2xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="font-display text-sm font-bold flex items-center gap-1.5">
+            <span>Making everything fit perfectly, just like it should. ✨</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs" style="color: var(--text-muted);">
+            <span id="arrangementSubMsg">Your pictures are finding their perfect little place! ♡</span>
+            <span aria-hidden="true">·</span>
+            <span>Pages: <strong id="totalPagesStat" style="color: var(--text-main);">1</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Pictures: <strong id="totalImagesStat" style="color: var(--text-main);">0</strong></span>
+          </div>
         </div>
 
         <!-- Simple Zoom Controls -->
@@ -237,67 +481,102 @@
             id="zoomOutBtn"
             type="button"
             title="Zoom Out"
-            class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+            class="btn-soft w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center"
           >
             &minus;
           </button>
-          <span id="zoomLabel" class="w-12 text-center text-xs font-mono font-semibold text-slate-700">100%</span>
+          <span id="zoomLabel" class="w-12 text-center text-xs font-mono font-bold">100%</span>
           <button
             id="zoomInBtn"
             type="button"
             title="Zoom In"
-            class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+            class="btn-soft w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center"
           >
             +
           </button>
           <button
             id="zoomFitBtn"
             type="button"
-            class="px-2.5 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition"
+            class="btn-soft px-2.5 h-8 rounded-xl text-xs font-bold"
           >
             Fit
           </button>
         </div>
       </div>
 
-      <!-- Warning Banner (only shown if any image had to be proportionally scaled to fit A4 bounds) -->
-      <div id="scaleNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <!-- Additional Page Cute Notice (shown when > 1 page) -->
+      <div
+        id="multiPageNotice"
+        class="hidden rounded-2xl px-4 py-2.5 text-xs font-semibold flex items-center gap-2"
+        style="background: var(--bg-badge); color: var(--accent); border: 1px solid var(--border-soft);"
+      >
+        <span>💕</span>
+        <span>One page wasn't enough for all these cuties! Added another one. 💕</span>
+      </div>
+
+      <!-- Proportional Scale Warning Notice (only if a wide/tall photo exceeded A4 bounds) -->
+      <div
+        id="scaleNotice"
+        class="hidden rounded-2xl px-4 py-2.5 text-xs font-medium flex items-center gap-2"
+        style="background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--text-main);"
+      >
+        <svg class="w-4 h-4 shrink-0 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
         <span id="scaleNoticeText"></span>
       </div>
 
-      <!-- Pages Container -->
+      <!-- Pages Container (Pure White A4 Sheets always!) -->
       <div
         id="previewViewport"
-        class="w-full overflow-x-auto pb-4 flex flex-col items-center gap-7"
-      >
-        <!-- A4 Pages rendered here dynamically -->
-      </div>
+        class="w-full overflow-x-auto pb-3 flex flex-col items-center gap-7"
+      ></div>
     </section>
 
     <!-- STEP 4: PROMINENT BOTTOM DOWNLOAD ACTION -->
-    <section class="pb-8 flex flex-col items-center text-center space-y-2">
+    <section class="pb-4 flex flex-col items-center text-center space-y-2.5">
       <button
         id="mainDownloadBtn"
         type="button"
         disabled
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-base font-bold shadow-md transition min-h-[52px]"
+        class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-2xl text-base font-bold min-h-[54px]"
       >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        <span id="mainDownloadLabel">Generate &amp; Download PDF</span>
+        <span id="mainDownloadLabel">Create My PDF 💕</span>
       </button>
-      <p class="text-xs text-slate-500">
-        When printing, select <strong>Actual Size / 100% scale</strong> to preserve exact centimetre dimensions.
+
+      <!-- Cute Loading Indicator (visible while exporting) -->
+      <div id="loadingBanner" class="hidden inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full" style="background: var(--bg-badge); color: var(--accent);">
+        <span class="loading-heart">💗</span>
+        <span id="loadingBannerText">Just a little moment, making everything pretty for you... 💗</span>
+      </div>
+
+      <p class="text-xs" style="color: var(--text-muted);">
+        When printing, select <strong style="color: var(--text-main);">Actual Size / 100% scale</strong> so every picture prints at your exact height.
       </p>
     </section>
-
   </main>
+
+  <!-- ===================================================================== -->
+  <!-- PERSONALISED FOOTER                                                   -->
+  <!-- ===================================================================== -->
+  <footer class="footer-fade relative z-10 mt-6 py-7 px-4 text-center">
+    <div class="max-w-3xl mx-auto space-y-1.5">
+      <p class="font-display text-sm sm:text-base font-bold flex items-center justify-center gap-2 flex-wrap" style="color: var(--accent);">
+        <svg class="w-4 h-4 heart-glow shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>Crafted with a little love, a lot of care, and especially for Samiksha. 💗</span>
+      </p>
+      <p class="text-xs sm:text-sm font-medium" style="color: var(--text-muted);">
+        You're a little piece of sunshine. ☀️
+      </p>
+    </div>
+  </footer>
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
@@ -315,22 +594,24 @@
       const PRINTABLE_W_CM = A4_WIDTH_CM - 2 * MARGIN_CM;  // 20.8 cm
       const PRINTABLE_H_CM = A4_HEIGHT_CM - 2 * MARGIN_CM; // 29.5 cm
       const CM_TO_PT = 28.3464567; // Exact: 72 / 2.54 PDF points per cm
-      const BASE_PX_PER_CM = 34;   // Clean desktop baseline (~714px wide at 100%)
+      const BASE_PX_PER_CM = 34;
       const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
       const ALLOWED_EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
+      const THEME_STORAGE_KEY = 'samiksha_print_theme';
 
       // =======================================================================
       // APPLICATION STATE
       // =======================================================================
       const state = {
-        images: [], // { id, name, src, mimeType, naturalWidth, naturalHeight }
+        images: [],
         targetHeightCm: 5.0,
         spacingMm: 0.0,
         zoom: 1.0,
         autoFitZoom: true,
-        layoutPages: [[]], // Array of pages; each page is array of placed items
+        layoutPages: [[]],
         scaledCount: 0,
         isExporting: false,
+        theme: 'light',
       };
 
       let uid = 1;
@@ -355,6 +636,7 @@
       const previewViewport = document.getElementById('previewViewport');
       const totalPagesStat = document.getElementById('totalPagesStat');
       const totalImagesStat = document.getElementById('totalImagesStat');
+      const multiPageNotice = document.getElementById('multiPageNotice');
       const scaleNotice = document.getElementById('scaleNotice');
       const scaleNoticeText = document.getElementById('scaleNoticeText');
       const zoomOutBtn = document.getElementById('zoomOutBtn');
@@ -365,27 +647,61 @@
       const headerDownloadLabel = document.getElementById('headerDownloadLabel');
       const mainDownloadBtn = document.getElementById('mainDownloadBtn');
       const mainDownloadLabel = document.getElementById('mainDownloadLabel');
+      const loadingBanner = document.getElementById('loadingBanner');
+      const loadingBannerText = document.getElementById('loadingBannerText');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIconWrap = document.getElementById('themeIconWrap');
+      const themeToggleLabel = document.getElementById('themeToggleLabel');
       const toastContainer = document.getElementById('toastContainer');
 
       // =======================================================================
-      // TOAST NOTIFICATIONS (NO NATIVE ALERT)
+      // THEME MANAGEMENT (PINK EDITION 🌸 <-> DARK MODE 🌙 + LOCALSTORAGE)
+      // =======================================================================
+      const MOON_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const FLOWER_SUN_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
+      function applyTheme(theme) {
+        state.theme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        if (state.theme === 'dark') {
+          themeIconWrap.innerHTML = FLOWER_SUN_SVG;
+          themeToggleLabel.textContent = 'Pink Edition 🌸';
+        } else {
+          themeIconWrap.innerHTML = MOON_SVG;
+          themeToggleLabel.textContent = 'Dark Mode 🌙';
+        }
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+        } catch (_) {}
+      }
+
+      function initTheme() {
+        let saved = 'light';
+        try {
+          saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+        } catch (_) {}
+        applyTheme(saved);
+      }
+
+      // =======================================================================
+      // TOAST NOTIFICATIONS
       // =======================================================================
       function showToast(message, type = 'info') {
         const el = document.createElement('div');
-        const palette = {
-          success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
-          error: 'bg-rose-50 border-rose-200 text-rose-800',
-          warning: 'bg-amber-50 border-amber-200 text-amber-900',
-          info: 'bg-slate-900 border-slate-800 text-white',
-        }[type] || 'bg-slate-900 border-slate-800 text-white';
-
-        el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-lg text-xs font-medium leading-snug transition ${palette}`;
+        let styleStr = 'background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text-main);';
+        if (type === 'success') {
+          styleStr = 'background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%); border: 1px solid #F472B6; color: #831843;';
+        } else if (type === 'error') {
+          styleStr = 'background: #FFF1F2; border: 1px solid #FDA4AF; color: #9F1239;';
+        }
+        el.setAttribute('style', styleStr);
+        el.className = 'pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold leading-snug transition';
         el.textContent = message;
         toastContainer.appendChild(el);
         setTimeout(() => {
           el.style.opacity = '0';
           setTimeout(() => el.remove(), 220);
-        }, 3800);
+        }, 4200);
       }
 
       // =======================================================================
@@ -397,7 +713,6 @@
         let w = h * ratio;
         let scaledToFit = false;
 
-        // If very wide or very tall image exceeds A4 printable bounds, scale proportionally
         if (w > PRINTABLE_W_CM) {
           w = PRINTABLE_W_CM;
           h = w / ratio;
@@ -412,14 +727,9 @@
           scaledToFit = true;
         }
 
-        return {
-          widthCm: w,
-          heightCm: h,
-          scaledToFit,
-        };
+        return { widthCm: w, heightCm: h, scaledToFit };
       }
 
-      // 2D Shelf + Gap-Fill Packing: maximizes images per A4 page, zero overlap, exact dimensions
       function computeA4Layout() {
         if (!state.images.length) {
           state.layoutPages = [[]];
@@ -437,14 +747,12 @@
           return { img, ...box };
         });
 
-        // Each page tracks horizontal shelves: { y, height, usedWidth }
         const pages = [{ shelves: [], usedY: MARGIN_CM, items: [] }];
 
         function tryPlaceOnPage(page, item) {
           const w = item.widthCm;
           const h = item.heightCm;
 
-          // 1. Try fitting into an existing shelf with enough remaining width and height
           for (const shelf of page.shelves) {
             const nextX = shelf.usedWidth === MARGIN_CM ? MARGIN_CM : shelf.usedWidth + gapCm;
             if (nextX + w <= MARGIN_CM + PRINTABLE_W_CM + eps && h <= shelf.height + eps) {
@@ -461,7 +769,6 @@
             }
           }
 
-          // 2. Otherwise open a new shelf on this page if vertical space permits
           const nextY = page.shelves.length === 0 ? MARGIN_CM : page.usedY + gapCm;
           if (nextY + h <= MARGIN_CM + PRINTABLE_H_CM + eps && w <= PRINTABLE_W_CM + eps) {
             const newShelf = { y: nextY, height: h, usedWidth: MARGIN_CM + w };
@@ -483,14 +790,12 @@
 
         for (const item of prepared) {
           let placed = false;
-          // Try placing on existing pages first (fills remaining space tightly!)
           for (const page of pages) {
             if (tryPlaceOnPage(page, item)) {
               placed = true;
               break;
             }
           }
-          // Automatically create a new A4 page when current pages are full
           if (!placed) {
             const newPage = { shelves: [], usedY: MARGIN_CM, items: [] };
             pages.push(newPage);
@@ -502,18 +807,15 @@
         state.scaledCount = scaledCount;
       }
 
-      // =======================================================================
-      // RESPONSIVE ZOOM FIT
-      // =======================================================================
       function computeFitZoom() {
         const containerW = previewViewport.clientWidth || window.innerWidth - 32;
         const availableW = Math.max(240, containerW - 24);
         const baseSheetW = A4_WIDTH_CM * BASE_PX_PER_CM;
-        return clamp(round2(availableW / baseSheetW), 0.35, 1.15);
+        return clamp(round2(availableW / baseSheetW), 0.35, 1.12);
       }
 
       // =======================================================================
-      // RENDERING (THUMBNAILS + LIVE A4 SHEETS)
+      // RENDERING (THUMBNAILS + PURE WHITE A4 SHEETS)
       // =======================================================================
       function renderThumbnails() {
         const count = state.images.length;
@@ -529,10 +831,11 @@
         state.images.forEach((img, idx) => {
           const box = computeImagePrintBox(img, state.targetHeightCm);
           const card = document.createElement('div');
-          card.className = 'relative bg-slate-50 border border-slate-200 rounded-xl p-2 flex items-center gap-2.5 group';
+          card.className = 'theme-soft relative rounded-2xl p-2 flex items-center gap-2.5';
 
           const thumbWrap = document.createElement('div');
-          thumbWrap.className = 'w-11 h-11 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center';
+          thumbWrap.className = 'w-11 h-11 rounded-xl bg-white overflow-hidden shrink-0 flex items-center justify-center';
+          thumbWrap.style.border = '1px solid var(--border-soft)';
           const im = document.createElement('img');
           im.src = img.src;
           im.alt = img.name;
@@ -542,16 +845,18 @@
           const info = document.createElement('div');
           info.className = 'min-w-0 flex-1 pr-5';
           const title = document.createElement('div');
-          title.className = 'text-[11px] font-semibold text-slate-800 truncate';
+          title.className = 'text-[11px] font-bold truncate';
           title.title = img.name;
           title.textContent = `${idx + 1}. ${img.name}`;
 
           const dims = document.createElement('div');
-          dims.className = 'text-[10px] font-mono text-blue-700 font-semibold mt-0.5';
+          dims.className = 'text-[10px] font-mono font-bold mt-0.5';
+          dims.style.color = 'var(--accent)';
           dims.textContent = `${round2(box.widthCm)} × ${round2(box.heightCm)} cm`;
 
           const orig = document.createElement('div');
-          orig.className = 'text-[10px] text-slate-400';
+          orig.className = 'text-[10px]';
+          orig.style.color = 'var(--text-subtle)';
           orig.textContent = `${img.naturalWidth}×${img.naturalHeight} px`;
 
           info.appendChild(title);
@@ -560,10 +865,11 @@
 
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
-          removeBtn.title = 'Remove image';
+          removeBtn.title = 'Remove picture';
           removeBtn.setAttribute('aria-label', `Remove ${img.name}`);
-          removeBtn.className = 'absolute top-1.5 right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition';
-          removeBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+          removeBtn.className = 'absolute top-1.5 right-1.5 w-6 h-6 rounded-lg flex items-center justify-center transition hover:scale-110';
+          removeBtn.style.color = 'var(--text-subtle)';
+          removeBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
           removeBtn.addEventListener('click', () => removeImageById(img.id));
 
           card.appendChild(thumbWrap);
@@ -590,6 +896,7 @@
         zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
         totalPagesStat.textContent = String(state.layoutPages.length);
         totalImagesStat.textContent = String(state.images.length);
+        multiPageNotice.classList.toggle('hidden', state.layoutPages.length <= 1);
 
         const canExport = state.images.length > 0 && !state.isExporting;
         headerDownloadBtn.disabled = !canExport;
@@ -598,7 +905,7 @@
         if (state.scaledCount > 0) {
           scaleNotice.classList.remove('hidden');
           scaleNoticeText.textContent =
-            `${state.scaledCount} wide or tall image${state.scaledCount > 1 ? 's were' : ' was'} proportionally scaled down to fit inside A4 printable bounds (20.8 × 29.5 cm) without cropping or distortion.`;
+            `${state.scaledCount} wide or tall picture${state.scaledCount > 1 ? 's were' : ' was'} gently scaled to fit inside the A4 printable area (20.8 × 29.5 cm) while keeping exact proportions.`;
         } else {
           scaleNotice.classList.add('hidden');
         }
@@ -612,19 +919,21 @@
           // Page caption bar
           const header = document.createElement('div');
           header.style.width = `${sheetPxW}px`;
-          header.className = 'flex items-center justify-between text-xs text-slate-500 mb-1.5 px-0.5';
+          header.style.color = 'var(--text-muted)';
+          header.className = 'flex items-center justify-between text-xs mb-1.5 px-1';
           const leftSpan = document.createElement('span');
-          leftSpan.className = 'font-semibold text-slate-700';
+          leftSpan.className = 'font-display font-bold';
+          leftSpan.style.color = 'var(--text-main)';
           leftSpan.textContent = `Page ${pageIdx + 1} of ${state.layoutPages.length}`;
           const rightSpan = document.createElement('span');
-          rightSpan.textContent = `${pageItems.length} image${pageItems.length === 1 ? '' : 's'} on this sheet`;
+          rightSpan.textContent = `${pageItems.length} picture${pageItems.length === 1 ? '' : 's'} on this sheet`;
           header.appendChild(leftSpan);
           header.appendChild(rightSpan);
           wrapper.appendChild(header);
 
-          // White A4 Paper Sheet
+          // Pure White A4 Paper Sheet (ALWAYS #FFFFFF)
           const sheet = document.createElement('div');
-          sheet.className = 'a4-sheet';
+          sheet.className = 'a4-sheet rounded-[3px]';
           sheet.style.width = `${sheetPxW}px`;
           sheet.style.height = `${sheetPxH}px`;
 
@@ -634,24 +943,25 @@
           guide.style.top = `${marginPx}px`;
           guide.style.width = `${printablePxW}px`;
           guide.style.height = `${printablePxH}px`;
-          guide.className = 'absolute border border-dashed border-blue-200/80 pointer-events-none';
+          guide.style.border = '1px dashed rgba(244, 114, 182, 0.45)';
+          guide.className = 'absolute pointer-events-none';
           sheet.appendChild(guide);
 
           if (state.images.length === 0 && pageIdx === 0) {
             const empty = document.createElement('div');
             empty.className = 'absolute inset-0 flex flex-col items-center justify-center p-6 text-center';
             empty.innerHTML = `
-              <div class="max-w-xs space-y-2">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
+              <div class="max-w-xs space-y-2.5">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto" style="background: #FFF0F6; color: #EC4899;">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                   </svg>
                 </div>
-                <p class="text-sm font-semibold text-slate-700">A4 Sheet Preview (21.0 × 29.7 cm)</p>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                  Upload images above and set your desired height in CM. Images will arrange automatically with 1 mm margins.
+                <p class="font-display text-sm font-bold" style="color: #4A2638;">
+                  Your canvas is waiting for some beautiful memories. Add your pictures! 🌸
+                </p>
+                <p class="text-xs leading-relaxed" style="color: #83546A;">
+                  A4 Portrait · 21.0 × 29.7 cm · Pure white print sheet with 1 mm margins
                 </p>
               </div>
             `;
@@ -685,9 +995,13 @@
       }
 
       function updateAll() {
+        const prevPages = state.layoutPages.length;
         computeA4Layout();
         renderThumbnails();
         renderPreviewPages();
+        if (state.images.length > 0 && state.layoutPages.length > prevPages && state.layoutPages.length > 1) {
+          showToast("One page wasn't enough for all these cuties! Added another one. 💕", 'info');
+        }
       }
 
       // =======================================================================
@@ -707,7 +1021,7 @@
         }
 
         if (skipped.length) {
-          showToast(`Skipped unsupported file(s): ${skipped.slice(0, 3).join(', ')}. Use JPG, PNG, or WEBP.`, 'error');
+          showToast(`Oopsie! Unsupported file(s): ${skipped.slice(0, 3).join(', ')}. Please use JPG, PNG, or WEBP. ♡`, 'error');
         }
         if (!valid.length) return;
 
@@ -728,10 +1042,10 @@
                     naturalHeight: img.naturalHeight || 600,
                   });
                 };
-                img.onerror = () => reject(new Error(`Could not read "${file.name}".`));
+                img.onerror = () => reject(new Error("Oopsie! Something went wrong. Let's give it another try. ♡"));
                 img.src = reader.result;
               };
-              reader.onerror = () => reject(new Error(`Failed to load "${file.name}".`));
+              reader.onerror = () => reject(new Error("Oopsie! Something went wrong. Let's give it another try. ♡"));
               reader.readAsDataURL(file);
             });
             added.push(loaded);
@@ -743,7 +1057,7 @@
         if (added.length) {
           state.images.push(...added);
           updateAll();
-          showToast(`Added ${added.length} image${added.length > 1 ? 's' : ''}.`, 'success');
+          showToast(`Added ${added.length} lovely picture${added.length > 1 ? 's' : ''}! Your pictures are finding their perfect little place! ♡`, 'success');
         }
       }
 
@@ -753,16 +1067,16 @@
       }
 
       // =======================================================================
-      // SAMPLE IMAGES GENERATOR (MIXED ASPECT RATIOS FOR QUICK TESTING)
+      // SAMPLE IMAGES GENERATOR (SOFT PASTEL SAMPLES FOR QUICK TESTING)
       // =======================================================================
       function loadSampleImages() {
         const specs = [
-          { name: 'Portrait_Photo.jpg', w: 900, h: 1350, c1: '#dbeafe', c2: '#93c5fd', fg: '#1e40af', label: '2:3 Portrait' },
-          { name: 'Square_Sticker.png', w: 1000, h: 1000, c1: '#fef3c7', c2: '#fcd34d', fg: '#92400e', label: '1:1 Square' },
-          { name: 'Landscape_Card.jpg', w: 1500, h: 1000, c1: '#d1fae5', c2: '#6ee7b7', fg: '#065f46', label: '3:2 Landscape' },
-          { name: 'Tall_Bookmark.png', w: 600, h: 1500, c1: '#ede9fe', c2: '#c4b5fd', fg: '#5b21b6', label: '2:5 Tall' },
-          { name: 'Wide_Banner.jpg', w: 1800, h: 700, c1: '#ffe4e6', c2: '#fda4af', fg: '#9f1239', label: 'Wide Panorama' },
-          { name: 'Classic_4x3.jpg', w: 1200, h: 900, c1: '#e0f2fe', c2: '#7dd3fc', fg: '#075985', label: '4:3 Classic' },
+          { name: 'Rose_Memories.jpg', w: 900, h: 1350, c1: '#FCE7F3', c2: '#FBCFE8', fg: '#9D174D', label: '2:3 Portrait ♡' },
+          { name: 'Blossom_Square.png', w: 1000, h: 1000, c1: '#FEF3C7', c2: '#FDE68A', fg: '#92400E', label: '1:1 Square 🌸' },
+          { name: 'Sunset_Moment.jpg', w: 1500, h: 1000, c1: '#FFE4E6', c2: '#FECDD3', fg: '#BE123C', label: '3:2 Landscape ✨' },
+          { name: 'Lavender_Note.png', w: 600, h: 1500, c1: '#EDE9FE', c2: '#DDD6FE', fg: '#6D28D9', label: '2:5 Tall 💕' },
+          { name: 'Dreamy_Wide.jpg', w: 1800, h: 700, c1: '#E0F2FE', c2: '#BAE6FD', fg: '#0369A1', label: 'Wide Panorama 🌷' },
+          { name: 'Peach_Card.jpg', w: 1200, h: 900, c1: '#FFEDD5', c2: '#FED7AA', fg: '#C2410C', label: '4:3 Classic ☀️' },
         ];
 
         const generated = specs.map((s) => {
@@ -781,12 +1095,12 @@
           ctx.strokeRect(24, 24, s.w - 48, s.h - 48);
 
           ctx.fillStyle = s.fg;
-          ctx.font = `bold ${Math.round(Math.min(s.w, s.h) * 0.13)}px Inter, sans-serif`;
+          ctx.font = `bold ${Math.round(Math.min(s.w, s.h) * 0.12)}px Quicksand, Nunito, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(s.label, s.w / 2, s.h * 0.46);
 
-          ctx.font = `600 ${Math.round(Math.min(s.w, s.h) * 0.07)}px Inter, sans-serif`;
+          ctx.font = `600 ${Math.round(Math.min(s.w, s.h) * 0.068)}px Nunito, sans-serif`;
           ctx.fillText(`${s.w} × ${s.h} px`, s.w / 2, s.h * 0.58);
 
           return {
@@ -801,11 +1115,11 @@
 
         state.images.push(...generated);
         updateAll();
-        showToast('Loaded 6 sample images with varied aspect ratios.', 'success');
+        showToast('Added 6 cute sample pictures! Your pictures are finding their perfect little place! ♡', 'success');
       }
 
       // =======================================================================
-      // HIGH-QUALITY PRINT-READY PDF EXPORT (jsPDF + EXACT-PT FALLBACK)
+      // HIGH-QUALITY PRINT-READY PDF EXPORT (ALWAYS PURE WHITE #FFFFFF PAPER)
       // =======================================================================
       function prepareImageForPdf(imgObj, forceJpeg) {
         return new Promise((resolve, reject) => {
@@ -816,7 +1130,7 @@
             canvas.height = im.naturalHeight;
             const ctx = canvas.getContext('2d');
             if (forceJpeg || imgObj.mimeType === 'image/webp') {
-              ctx.fillStyle = '#ffffff';
+              ctx.fillStyle = '#FFFFFF';
               ctx.fillRect(0, 0, canvas.width, canvas.height);
             }
             ctx.drawImage(im, 0, 0);
@@ -825,7 +1139,7 @@
             const dataUrl = usePng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.95);
             resolve({ dataUrl, format, pxW: canvas.width, pxH: canvas.height });
           };
-          im.onerror = () => reject(new Error(`Failed to process "${imgObj.name}" for PDF.`));
+          im.onerror = () => reject(new Error("Oopsie! Something went wrong. Let's give it another try. ♡"));
           im.src = imgObj.src;
         });
       }
@@ -838,7 +1152,6 @@
         return bytes;
       }
 
-      // Pure-JS PDF 1.4 fallback if jsPDF CDN is unavailable
       async function generateFallbackPdfBlob(pages) {
         const pageWPt = A4_WIDTH_CM * CM_TO_PT;
         const pageHPt = A4_HEIGHT_CM * CM_TO_PT;
@@ -870,6 +1183,7 @@
           const pageId = firstPageId + pIdx * 2;
           const contentId = pageId + 1;
           pageIds.push(pageId);
+          // Pure white (#FFFFFF) page fill always
           const ops = [`1 1 1 rg 0 0 ${pageWPt.toFixed(4)} ${pageHPt.toFixed(4)} re f`];
           for (const item of page) {
             const xObj = xObjMap.get(item.img.id);
@@ -923,16 +1237,26 @@
         return new Blob(chunks, { type: 'application/pdf' });
       }
 
+      function setExportStatus(exporting, labelText, progressMsg) {
+        state.isExporting = exporting;
+        headerDownloadLabel.textContent = labelText;
+        mainDownloadLabel.textContent = labelText;
+        loadingBanner.classList.toggle('hidden', !exporting);
+        if (progressMsg) loadingBannerText.textContent = progressMsg;
+        const disabled = exporting || state.images.length === 0;
+        headerDownloadBtn.disabled = disabled;
+        mainDownloadBtn.disabled = disabled;
+      }
+
       async function generateAndDownloadPdf() {
         if (!state.images.length || state.isExporting) return;
 
-        state.isExporting = true;
-        setExportStatus('Generating PDF...');
+        setExportStatus(true, 'Creating PDF... 💗', 'Just a little moment, making everything pretty for you... 💗');
 
         try {
           computeA4Layout();
           const pages = state.layoutPages;
-          const fileName = `A4_Print_${round2(state.targetHeightCm)}cm_${new Date().toISOString().slice(0, 10)}.pdf`;
+          const fileName = `Samiksha_A4_Print_${round2(state.targetHeightCm)}cm_${new Date().toISOString().slice(0, 10)}.pdf`;
 
           if (window.jspdf && window.jspdf.jsPDF) {
             const { jsPDF } = window.jspdf;
@@ -953,6 +1277,7 @@
 
             for (let p = 0; p < pages.length; p++) {
               if (p > 0) doc.addPage([pageWPt, pageHPt], 'portrait');
+              // Pure white (#FFFFFF) paper background always
               doc.setFillColor(255, 255, 255);
               doc.rect(0, 0, pageWPt, pageHPt, 'F');
 
@@ -970,7 +1295,8 @@
 
                 done++;
                 if (done % 5 === 0) {
-                  setExportStatus(`Generating PDF (${Math.round((done / total) * 100)}%)...`);
+                  const pct = Math.round((done / total) * 100);
+                  setExportStatus(true, `Creating PDF (${pct}%)...`, `Just a little moment, making everything pretty for you... (${pct}%) 💗`);
                   await new Promise((r) => setTimeout(r, 0));
                 }
               }
@@ -988,27 +1314,22 @@
             setTimeout(() => URL.revokeObjectURL(url), 3000);
           }
 
-          showToast(`Downloaded ${fileName} (${pages.length} A4 page${pages.length > 1 ? 's' : ''}). Print at Actual Size / 100%.`, 'success');
+          showToast('Yay! Your lovely PDF is ready, Samiksha! 🎀', 'success');
         } catch (err) {
-          showToast(err.message || 'Failed to generate PDF.', 'error');
+          showToast("Oopsie! Something went wrong. Let's give it another try. ♡", 'error');
         } finally {
-          state.isExporting = false;
-          setExportStatus('Generate & Download PDF');
+          setExportStatus(false, 'Create My PDF 💕');
           renderPreviewPages();
         }
-      }
-
-      function setExportStatus(label) {
-        headerDownloadLabel.textContent = label;
-        mainDownloadLabel.textContent = label;
-        const disabled = state.isExporting || state.images.length === 0;
-        headerDownloadBtn.disabled = disabled;
-        mainDownloadBtn.disabled = disabled;
       }
 
       // =======================================================================
       // EVENT LISTENERS
       // =======================================================================
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
       uploadBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         fileInput.click();
@@ -1021,7 +1342,6 @@
         e.target.value = '';
       });
 
-      // Drag and drop on dropZone and full window
       ['dragenter', 'dragover'].forEach((evt) => {
         dropZone.addEventListener(evt, (e) => {
           e.preventDefault();
@@ -1049,7 +1369,7 @@
       clearAllBtn.addEventListener('click', () => {
         state.images = [];
         updateAll();
-        showToast('Removed all images.', 'info');
+        showToast('Canvas cleared — ready for new memories! 🌸', 'info');
       });
 
       loadSamplesBtn.addEventListener('click', loadSampleImages);
@@ -1092,7 +1412,8 @@
         if (state.autoFitZoom) renderPreviewPages();
       });
 
-      // Initial render
+      // Initialize theme & render
+      initTheme();
       updateAll();
     })();
   </script>
